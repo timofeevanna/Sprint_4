@@ -1,20 +1,15 @@
 package ru.praktikumservices.qascooter;
 
-import org.junit.After;
 import org.junit.Assert;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import ru.praktikumservices.qascooter.pages.Header;
 import ru.praktikumservices.qascooter.pages.HomePage;
 import ru.praktikumservices.qascooter.pages.OrderPage;
 
 @RunWith(Parameterized.class)
-public class OrderTest {
-    private WebDriver driver;
+public class OrderTest extends BaseTest {
 
     private final String firstName;
     private final String lastName;
@@ -35,7 +30,7 @@ public class OrderTest {
         this.isBlackPearlColor = isBlackPearlColor;
         this.comment = comment;
     }
-    @Parameterized.Parameters
+    @Parameterized.Parameters(name = "Заказ: {0} {1}")
     public static Object[] getOrderData() {
         return new Object[][] {
                 { "Максим", "Лавров", "Москва, ул. Донская", "Бульвар Рокоссовского", "89710523765", "сутки", false, "Мяу"},
@@ -44,10 +39,6 @@ public class OrderTest {
     }
 
     private void createOrder(boolean useHeaderButton) {
-        ChromeOptions options = new ChromeOptions();
-        options.addArguments("--no-sandbox", "--headless", "--disable-dev-shm-usage");
-        driver = new ChromeDriver(options);
-        driver.get("https://qa-scooter.praktikum-services.ru");
         HomePage objHomePage = new HomePage(driver);
         objHomePage.acceptCookies();
 
@@ -74,10 +65,5 @@ public class OrderTest {
     @Test
     public void shouldCreateOrderUsingBottomButton() {
         createOrder(false);
-    }
-
-    @After
-    public void teardown() {
-        driver.quit();
     }
 }
